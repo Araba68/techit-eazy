@@ -18,12 +18,15 @@ export default function Navbar() {
         <span className="text-xl font-bold text-white">TechIT Eazy</span>
       </div>
 
-      <div className="flex gap-6 text-sm font-bold text-white">
+      <div className="flex flex-wrap items-center gap-4 text-sm font-bold text-white md:gap-6">
         <Link href="/" className="hover:underline underline-offset-4">
           Home
         </Link>
         <Link href="/about" className="hover:underline underline-offset-4">
           About
+        </Link>
+        <Link href="/investorlist" className="rounded-full bg-white/20 px-3 py-1 hover:bg-white/30 hover:underline underline-offset-4">
+          InvestorList
         </Link>
       </div>
     </nav>

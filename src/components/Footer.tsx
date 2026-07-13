@@ -31,6 +31,7 @@ export default function Footer() {
             <li><Link href="#impact" className="hover:underline">Impact</Link></li>
             <li><Link href="#success" className="hover:underline">Success Stories</Link></li>
             <li><Link href="#partners" className="hover:underline">Partners</Link></li>
+            <li><Link href="/investorlist" className="hover:underline">InvestorList</Link></li>
             <li><Link href="#contact" className="hover:underline">Contact</Link></li>
           </ul>
         </div>
