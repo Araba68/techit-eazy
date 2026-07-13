@@ -1,16 +1,23 @@
 // /src/lib/contentful.ts
 import { createClient, Entry } from 'contentful';
 
-if (!process.env.CONTENTFUL_SPACE_ID || !process.env.CONTENTFUL_ACCESS_TOKEN) {
-  throw new Error('❌ Missing Contentful environment variables.');
-}
+const hasContentfulConfig = Boolean(
+  process.env.CONTENTFUL_SPACE_ID && process.env.CONTENTFUL_ACCESS_TOKEN,
+);
 
-const client = createClient({
-  space: process.env.CONTENTFUL_SPACE_ID,
-  accessToken: process.env.CONTENTFUL_ACCESS_TOKEN,
-});
+const client = hasContentfulConfig
+  ? createClient({
+      space: process.env.CONTENTFUL_SPACE_ID as string,
+      accessToken: process.env.CONTENTFUL_ACCESS_TOKEN as string,
+    })
+  : null;
 
 export async function fetchWhatWeDoEntries(): Promise<Entry<any>[]> {
+  if (!client) {
+    console.warn('Contentful environment variables are not set. Returning empty entries.');
+    return [];
+  }
+
   try {
     const entries = await client.getEntries({
       content_type: 'whatWeDo',
