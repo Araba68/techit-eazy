@@ -1,70 +1,87 @@
-'use client';
-
 import Link from 'next/link';
-import {
-  FaFacebook,
-  FaInstagram,
-  FaLinkedin,
-  FaEnvelope,
-  FaPhone,
-} from 'react-icons/fa';
+import { FaEnvelope, FaInstagram, FaLinkedin, FaMapMarkerAlt, FaPhone } from 'react-icons/fa';
+
+const navigation = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/programmes', label: 'Our Programmes' },
+  { href: '/approach', label: 'How We Work' },
+  { href: '/impact', label: 'Impact' },
+  { href: '/partner-with-us', label: 'Partner With Us' },
+];
 
 export default function Footer() {
   return (
-    <footer className="bg-[#3F8EFC] text-white pt-12 pb-6 px-6 md:px-20">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
-        
-        {/* Brand Info */}
+    <footer className="bg-slate-950 text-slate-200">
+      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-3 lg:px-8">
         <div>
-          <h3 className="text-2xl font-bold mb-4">TechIT Eazy</h3>
-          <p className="text-sm leading-relaxed">
-            We’re on a mission to digitize grassroots CBOs, NGOs, and MSMEs across Kenya — starting with modern websites and growing into full-stack tech partnerships.
+          <p className="text-2xl font-black tracking-tight text-white">TechIT Eazy</p>
+          <p className="mt-4 max-w-sm text-sm leading-7 text-slate-300">
+            Building the skills to shape tomorrow.
           </p>
         </div>
 
-        {/* Navigation Links */}
         <div>
-          <h4 className="text-xl font-semibold mb-4">Explore</h4>
-          <ul className="text-sm space-y-2">
-            <li><Link href="#about" className="hover:underline">About</Link></li>
-            <li><Link href="#what-we-do" className="hover:underline">What We Do</Link></li>
-            <li><Link href="#impact" className="hover:underline">Impact</Link></li>
-            <li><Link href="#success" className="hover:underline">Success Stories</Link></li>
-            <li><Link href="#partners" className="hover:underline">Partners</Link></li>
-            <li><Link href="/investorlist" className="hover:underline">InvestorList</Link></li>
-            <li><Link href="#contact" className="hover:underline">Contact</Link></li>
+          <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-sky-300">Navigation</h3>
+          <ul className="mt-5 space-y-3 text-sm text-slate-300">
+            {navigation.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="transition hover:text-white">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
 
-        {/* Contact Info + Socials */}
         <div>
-          <h4 className="text-xl font-semibold mb-4">Connect</h4>
-          <ul className="text-sm space-y-3">
-            <li className="flex items-center gap-3">
-              <FaEnvelope className="text-lg" /> infotechiteazy@gmail.com
+          <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-sky-300">Contact</h3>
+          <ul className="mt-5 space-y-4 text-sm text-slate-300">
+            <li className="flex items-start gap-3">
+              <FaMapMarkerAlt className="mt-1 text-sky-300" />
+              <span>Likoni, Mombasa, Kenya</span>
             </li>
             <li className="flex items-center gap-3">
-              <FaPhone className="text-lg" /> 0707021592 / 0717802526
+              <FaEnvelope className="text-sky-300" />
+              <a href="mailto:infotechiteazy@gmail.com" className="transition hover:text-white">
+                infotechiteazy@gmail.com
+              </a>
             </li>
             <li className="flex items-center gap-3">
-              <FaLinkedin className="text-lg" />
-              <Link href="https://www.linkedin.com/in/techit-eazy-747864372?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" className="hover:underline">
+              <FaPhone className="text-sky-300" />
+              <span>0707021592 / 0717802526</span>
+            </li>
+            <li className="flex items-center gap-3">
+              <FaLinkedin className="text-sky-300" />
+              <a
+                href="https://www.linkedin.com/in/techit-eazy-747864372"
+                target="_blank"
+                rel="noreferrer"
+                className="transition hover:text-white"
+              >
                 LinkedIn
-              </Link>
+              </a>
             </li>
             <li className="flex items-center gap-3">
-              <FaInstagram className="text-lg" />
-              <Link href="https://www.instagram.com/techit_eazy/" target="_blank" className="hover:underline">
+              <FaInstagram className="text-sky-300" />
+              <a
+                href="https://www.instagram.com/techit_eazy/"
+                target="_blank"
+                rel="noreferrer"
+                className="transition hover:text-white"
+              >
                 Instagram
-              </Link>
+              </a>
             </li>
           </ul>
         </div>
       </div>
 
-      {/* Divider and Copyright */}
-      <div className="border-t border-blue-200 mt-12 pt-4 text-center text-sm text-blue-100">
-        &copy; {new Date().getFullYear()} TechIT Eazy. Built for grassroots impact.
+      <div className="border-t border-slate-800">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 text-sm text-slate-400 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+          <p>© {new Date().getFullYear()} TechIT Eazy. All rights reserved.</p>
+          <p>Building practical pathways into the digital future.</p>
+        </div>
       </div>
     </footer>
   );
